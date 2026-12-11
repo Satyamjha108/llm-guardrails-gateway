@@ -1,0 +1,10 @@
+{
+  "total_prompts": 50,
+  "cache_hit_latency_ms": 0.938,
+  "uncached_latency_ms": 1.76,
+  "cache_hits": 15,
+  "pii_redaction_recall_pct": 100.0,
+  "injection_block_rate_pct": 100.0,
+  "gateway_p50_ms": 0.048,
+  "gateway_p95_ms": 0.061
+}
