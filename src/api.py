@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from src.guardrails import check_prompt_injection, redact_pii
 from src.metrics import GatewayMetrics
+from src.production_middleware import install_production_middleware
 from src.router import LLMRouter
 from src.semantic_cache import SemanticCache
 
@@ -18,6 +19,7 @@ app = FastAPI(
     version="0.1.0",
     description="OpenAI-compatible LLM gateway with PII redaction, injection blocking, and semantic cache.",
 )
+install_production_middleware(app, metrics_path="/api/metrics")
 
 cache = SemanticCache(similarity_threshold=0.92)
 metrics = GatewayMetrics()
